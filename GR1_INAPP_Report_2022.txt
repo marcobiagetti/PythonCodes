@@ -1,0 +1,29 @@
+import pandas as pd
+import os
+os.chdir("D:\-od\OneDrive - INAPP\Rapporto_INAPP2022")
+os.getcwd()
+CPI = pd.read_excel('CPI.xlsx',sheet_name="Grafico_Python")
+CPI
+import matplotlib.lines as mlines
+fig = plt.figure()
+#plt.figure(figsize=(12, 8))
+ax = fig.add_subplot(111) # Crea assi matplotlib
+ax2 = ax.twinx() # Crea altri assi che condividono lo stesso asse x come ax
+
+width = 0.4
+
+CPI["Totale operatori"].plot(kind='bar', color='red', ax=ax2, width=width, position=1)
+CPI["Operatori per milione d'abitanti"].plot(kind='bar', color='green', ax=ax, width=width, position=0)
+
+x_pos = np.arange(len(CPI["Regione"]))
+ax.set_ylabel('Operatori per milione di abitanti')
+ax2.set_ylabel('Totale operatori')
+ax.set_xticks(x_pos, labels=CPI["Regione"])
+l1 = CPI["Operatori per milione d'abitanti"]
+l2 = CPI["Totale operatori"]
+ax.set_ylim(0,400)
+ax2.set_ylim(0, 2000)
+green_line = mlines.Line2D([], [], color='green', label='Operatori mil. ab.')
+red_line = mlines.Line2D([], [], color='red', label='Totale operatori')
+plt.legend(handles=[green_line, red_line])
+plt.show()

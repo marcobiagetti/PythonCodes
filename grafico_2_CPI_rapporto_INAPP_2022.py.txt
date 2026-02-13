@@ -1,0 +1,33 @@
+import os
+os.getcwd()
+os.chdir("D:\-od\OneDrive - INAPP\Rapporto_INAPP2022")
+os.getcwd()
+import pandas as pd
+gr2=pd.read_excel("CPI.xlsx",sheet_name="Grafico_Python3.3_B")
+gr2.iloc[:, 3]
+gr2.iloc[:,4]
+area=gr2.iloc[0:21,4]
+x=gr2.iloc[0:21,3]
+y=gr2.iloc[0:21,5]
+area=gr2.iloc[0:21,4]/1000
+N=21
+import numpy
+colors=numpy.arange(N)+1
+plt.scatter(x,y,s=area,c=colors)
+import numpy
+colors=numpy.arange(N)+1
+plt.scatter(x,y,s=area,c=colors)
+plt.axhline(y=gr2.iloc[21,5],color="red")
+plt.text(30, 260, 'Italia', fontsize=10, va='center', ha='center')
+plt.axvline(x=gr2.iloc[21,3])
+plt.text(14.6, 450, 'Italia', fontsize=10, va='center', ha='center',rotation=90)
+annotations=gr2.iloc[0:21,0]
+for i, label in enumerate(annotations):
+    plt.annotate(label, (x[i], y[i]),fontsize=8)
+plt.xlabel("Numero medio per addetti per CPI")
+plt.ylabel("Numero di prese in carico per addetto")
+plt.show()
+
+
+
+
